@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="전류와 자기장의 관계를 관찰하는 중학교 과학 3D 실험실">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>전류와 자기 3D 실험실</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three.module.js"}}
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <div class="brand">
+        <span class="brand-icon" data-icon="zap" aria-hidden="true"></span>
+        <span>전류와 자기 <strong>3D 실험실</strong></span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="quiet-button" id="help-button"><span data-icon="help"></span><span>사용 안내</span></button>
+        <button type="button" class="quiet-button outlined" id="fullscreen-button"><span data-icon="maximize"></span><span>전체 화면</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-width" id="lab">
+    <nav class="experiment-tabs" id="tabs" aria-label="실험 선택" role="tablist"></nav>
+
+    <section id="experiment" role="tabpanel" tabindex="0">
+      <div class="experiment-intro">
+        <div>
+          <h1 id="experiment-title">직선 도선이 만드는 자기장</h1>
+          <p id="experiment-description">전류가 흐르는 직선 도선 주위에서 나침반 자침이 어느 방향을 가리키는지 관찰해 보세요.</p>
+        </div>
+        <button type="button" class="quiet-button explanation-toggle" id="explanation-toggle" aria-controls="concept" aria-pressed="true"><span data-icon="book"></span><span>개념 숨기기</span></button>
+      </div>
+
+      <div class="lab-layout">
+        <section class="viewer card" id="viewer" aria-labelledby="viewer-title">
+          <div class="viewer-toolbar">
+            <h2 id="viewer-title"><span data-icon="box"></span>3D 관찰</h2>
+            <div class="camera-controls" aria-label="관찰 시점">
+              <div class="segmented" id="camera-presets" role="group" aria-label="시점 선택">
+                <button type="button" data-view="default" aria-pressed="true">사선</button>
+                <button type="button" data-view="front" aria-pressed="false">정면</button>
+                <button type="button" data-view="side" aria-pressed="false">측면</button>
+                <button type="button" data-view="top" aria-pressed="false">위</button>
+              </div>
+              <button type="button" class="icon-button" id="camera-reset" title="시점 초기화" aria-label="시점 초기화"><span data-icon="reset"></span></button>
+              <button type="button" class="icon-button" id="viewer-fullscreen" title="3D 관찰 화면만 크게" aria-label="3D 관찰 화면만 크게"><span data-icon="maximize"></span></button>
+            </div>
+          </div>
+          <div class="viewport" id="viewport">
+            <button type="button" class="action-button viewport-action" id="commutator-zoom" aria-pressed="false" aria-controls="commutator-lesson" hidden><span data-icon="zoom"></span><span>정류자 확대</span></button>
+            <div class="scene-labels" id="scene-labels" aria-hidden="true"></div>
+            <div class="axis-guide" id="axis-guide" role="img" aria-label="3D 좌표축"></div>
+            <div class="scene-error" id="scene-error" hidden>3D 화면을 시작할 수 없습니다. 브라우저의 WebGL 2 지원과 하드웨어 가속 설정을 확인해 주세요.</div>
+          </div>
+          <div class="viewer-footer">
+            <div class="legend" id="legend" aria-label="화살표 범례"></div>
+            <div class="gesture-hint"><span data-icon="mouse"></span><span class="mouse-hint">드래그 회전 · 스크롤 확대</span><span class="touch-hint">드래그 회전 · 두 손가락 확대</span></div>
+          </div>
+          <section class="commutator-lesson" id="commutator-lesson" aria-labelledby="lesson-title" hidden></section>
+        </section>
+
+        <aside class="controls card" aria-labelledby="controls-title">
+          <div class="controls-heading"><h2 id="controls-title"><span data-icon="settings"></span>실험 조작</h2><span class="power-badge" id="power-badge"><i></i><span>전원 켜짐</span></span></div>
+          <div id="control-body"></div>
+          <button type="button" class="reset-button" id="experiment-reset"><span data-icon="reset"></span>실험 초기화</button>
+        </aside>
+      </div>
+
+      <section class="concept card" id="concept" aria-labelledby="concept-title">
+        <span class="concept-icon" data-icon="bulb" aria-hidden="true"></span>
+        <div><h2 id="concept-title">핵심 개념</h2><p id="concept-text"></p><p id="concept-note" class="concept-note"></p></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-heading"><h2 id="help-title">사용 안내</h2><form method="dialog"><button class="icon-button" aria-label="닫기"><span data-icon="close"></span></button></form></div>
+    <ul>
+      <li>상단 탭에서 실험을 선택하고, 오른쪽에서 전원과 화살표 표시를 조절합니다.</li>
+      <li>3D 화면을 드래그하면 관찰 시점이 돌아갑니다. 스크롤하거나 두 손가락을 벌리면 확대됩니다.</li>
+      <li>키보드에서는 3D 화면에 초점을 맞춘 뒤 방향키로 회전하고, +와 − 키로 확대·축소합니다.</li>
+      <li>전동기는 일시 정지 상태에서도 각도나 관찰 시점을 바꿀 수 있습니다.</li>
+    </ul>
+    <form method="dialog" class="dialog-actions"><button class="primary-button">확인</button></form>
+  </dialog>
+</body>
+</html>
